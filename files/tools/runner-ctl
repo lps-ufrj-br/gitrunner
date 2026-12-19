@@ -317,7 +317,10 @@ def cmd_add(
     target_dir.mkdir(parents=True, exist_ok=True)
     console.print(f"[blue]Extracting v{resolved_ver} into {target_dir}...[/blue]")
     with tarfile.open(tarball, "r:gz") as tf:
-        tf.extractall(path=target_dir)
+        try:
+            tf.extractall(path=target_dir, filter="tar")
+        except TypeError:
+            tf.extractall(path=target_dir)
     _chown_recursive(target_dir, user)
 
     agent_name = runner_name or f"{DEFAULT_HOSTNAME}-{name}"

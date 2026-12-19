@@ -113,6 +113,55 @@ jobs:
 
 ---
 
+## Install GitHub Runner (By Hand)
+
+If you prefer registering a single runner manually instead of using `runner-ctl`:
+
+```bash
+mkdir actions-runner && cd actions-runner
+```
+
+Download the runner from GitHub (replace `RUNNER_VERSION` with the version shown on the GitHub *New self-hosted runner* page, or query the latest release):
+
+```bash
+RUNNER_VERSION=$(curl -fsSL https://api.github.com/repos/actions/runner/releases/latest | jq -r '.tag_name' | sed 's/^v//')
+curl -o "actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz" -L \
+  "https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz"
+```
+
+Extract the installer:
+
+```bash
+tar xzf "./actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz"
+```
+
+Configure the runner and start it interactively (use the exact `--url` shown on GitHub — repository URL or organization URL):
+
+```bash
+./config.sh --url https://github.com/lorenzetti-hep/lorenzetti --token "$TOKEN_FROM_GITHUB_ACTION_PAGE"
+./run.sh
+```
+
+### Setup as a service
+
+Stop the self-hosted runner application (`Ctrl+C`) if it is currently running interactively, then install and start the `systemd` service:
+
+```bash
+sudo ./svc.sh install
+sudo ./svc.sh start
+sudo ./svc.sh status
+```
+
+### Using your self-hosted runner
+
+Use this YAML in your workflow file for each job:
+
+```yaml
+runs-on: self-hosted
+```
+
+---
+
 ## Validation & Testing
 
 ```bash
