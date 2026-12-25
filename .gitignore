@@ -1,0 +1,17 @@
+# Secrets & runtime env
+.env
+*.token
+*.key
+
+# Runner downloads / archives
+actions-runner-linux-*.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS & IDEs
+.DS_Store
+.idea/
+.vscode/
